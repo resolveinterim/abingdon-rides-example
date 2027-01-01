@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/resolveinterim/aitrustbom-releases/main/schema/declarations/v1.json
+# Copy to trust/declarations.yml. Synthetic facts: in a real repository, record
+# only what Trust has verified from the runtime configuration and contracts.
+
+# The report of AI usage is headed by provided_by, the name customers know the
+# organization by, names the product by customer_facing_name and opens with the
+# description, so write them for the people who will read the report.
+product:
+  name: "abingdon-taxi-solutions"
+  customer_facing_name: "Abingdon Rides"
+  provided_by: "Abingdon Taxi Solutions"
+  description: "Taxi booking and support for riders, drivers, managers and owners, with AI assistance for each."
+
+services:
+  - organization: "Example Rider Model Provider Ltd"
+    found_as: ["openai"]
+    purpose: "model inference for rider booking support"
+    processed_in: "European Union"
+    region_code: "eu"
+    kept_days: 30
+    used_for_training: no
+    how_to_delete: {document: "trust/providers/openai.md"}
+    reason: "Synthetic example. Trust reviewed the provider terms and deletion procedure."
+    models:
+      - id: "gpt-4o-mini"
+        maker: "OpenAI"
+        evidence_path: "trust/providers/openai.md"
+        reason: "Synthetic example. Trust reviewed the rider support deployment configuration."
+  - organization: "Example Driver Model Provider Ltd"
+    found_as: ["gemini"]
+    purpose: "model inference for driver contract and earnings questions"
+    processed_in: "United Kingdom"
+    region_code: "europe-west2"
+    kept_days: 30
+    used_for_training: no
+    how_to_delete: {document: "trust/providers/gemini.md"}
+    reason: "Synthetic example. Trust reviewed the provider terms and deletion procedure."
+    models:
+      - id: "gemini-2.5-flash"
+        maker: "Google"
+        evidence_path: "trust/providers/gemini.md"
+        reason: "Synthetic example. Trust reviewed the driver contracts deployment configuration."
+own_training:
+  value: no
+  reason: "Synthetic example. Abingdon trains no models of its own."
+# Our two decisions under the EU AI Act. Each is yes or no, with a reason.
+high_risk:
+  value: no
+  reason: "Synthetic example. The assistant answers riders' and drivers' questions and takes no decision about them."
+article_50:
+  value: yes
+  reason: "Synthetic example. Riders and drivers talk to the assistant directly."
