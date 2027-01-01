@@ -1,1 +1,6 @@
 export/
+
+# AI TrustBOM: files it generates, which are not committed
+trust/card.md
+trust/questionnaire.yml
+trust/findings.sarif

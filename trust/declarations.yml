@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/resolveinterim/aitrustbom-releases/main/schema/declarations/v1.json
+# What you declare about this product's use of AI. Nothing here is guessed for you.
+# Run `trustbom scan`, then `trustbom declare`: it adds a stub to this file for each
+# name the scan found, for you to fill in. `trustbom propose --dry-run` lists what
+# must be answered before approval.
+
+# About the product and who supplies it. The report's title and opening come from here.
+product:
+  name: "abingdon-rides-example"
+  customer_facing_name: "abingdon-rides-example"
+  # Your organization's name, as it should appear on the report. Left out, the report shows "Not stated".
+  # provided_by: ""
+  # The report opens with the description. Describe the product in one sentence for its readers.
+  # description: ""

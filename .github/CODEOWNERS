@@ -1,0 +1,5 @@
+# Trust approves what this example tells customers about its AI.
+/trust/approvals.yml @trustbom-trust
+/.github/CODEOWNERS @trustbom-trust
+/.github/workflows/ai-trustbom.yml @trustbom-trust
+/.github/actions/trustbom/ @trustbom-trust
