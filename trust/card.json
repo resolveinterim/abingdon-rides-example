@@ -1,16 +1,16 @@
 {
   "schema_version": 4,
   "hash_version": 3,
-  "record_sha": "7ad21cd52df373f4e97420a249820c6ca6e27110acdf7976b103fd82a38b654d",
+  "record_sha": "8d9e221a05cb66690ab6639007532d06fca475e5fa58c97f15187c2497743b61",
   "system": {
-    "name": "abingdon-taxi-solutions",
-    "description": "Taxi booking and support for riders, drivers, managers and owners, with AI assistance for each.",
+    "name": "abingdon-rides-example",
+    "description": "Taxi booking and support for riders, drivers, managers and owners, with AI assistance for each. A fictional company, for demonstration only.",
     "customer_facing_name": "Abingdon Rides",
-    "provided_by": "Abingdon Taxi Solutions"
+    "provided_by": "Abingdon Taxi Solutions (sample company)"
   },
   "repo": "abingdon-rides-example",
-  "commit": "1d9d98d3a41f3c0203a53225d5705cc9af6ae5ec",
-  "scanned_at": "2027-01-01T15:44:44.0974173+00:00",
+  "commit": "9d85551c97abdabfb8b8c99e76ec1cb9667d91c3",
+  "scanned_at": "2027-01-01T15:46:43.2424551+00:00",
   "cli_version": "2.0.0",
   "detector_packs": [
     {

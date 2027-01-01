@@ -1,15 +1,15 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/resolveinterim/aitrustbom-releases/main/schema/declarations/v1.json
-# Copy to trust/declarations.yml. Synthetic facts: in a real repository, record
+# Synthetic facts for a fictional company. In a real repository, record
 # only what Trust has verified from the runtime configuration and contracts.
 
 # The report of AI usage is headed by provided_by, the name customers know the
 # organization by, names the product by customer_facing_name and opens with the
 # description, so write them for the people who will read the report.
 product:
-  name: "abingdon-taxi-solutions"
+  name: "abingdon-rides-example"
   customer_facing_name: "Abingdon Rides"
-  provided_by: "Abingdon Taxi Solutions"
-  description: "Taxi booking and support for riders, drivers, managers and owners, with AI assistance for each."
+  provided_by: "Abingdon Taxi Solutions (sample company)"
+  description: "Taxi booking and support for riders, drivers, managers and owners, with AI assistance for each. A fictional company, for demonstration only."
 
 services:
   - organization: "Example Rider Model Provider Ltd"
