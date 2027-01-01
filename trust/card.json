@@ -1,14 +1,16 @@
 {
   "schema_version": 4,
   "hash_version": 3,
-  "record_sha": "20a9f789c9b661de80fb44542858e05f1696bf95983833bf8319d226ff8d8fcd",
+  "record_sha": "8d9e221a05cb66690ab6639007532d06fca475e5fa58c97f15187c2497743b61",
   "system": {
     "name": "abingdon-rides-example",
-    "customer_facing_name": "abingdon-rides-example"
+    "description": "Taxi booking and support for riders, drivers, managers and owners, with AI assistance for each. A fictional company, for demonstration only.",
+    "customer_facing_name": "Abingdon Rides",
+    "provided_by": "Abingdon Taxi Solutions (sample company)"
   },
   "repo": "abingdon-rides-example",
-  "commit": "f4007b4b9cd2c0d01b6580ddacf64e6efd6ee344",
-  "scanned_at": "2027-01-01T15:42:21.6879995+00:00",
+  "commit": "9d85551c97abdabfb8b8c99e76ec1cb9667d91c3",
+  "scanned_at": "2027-01-01T15:46:43.2424551+00:00",
   "cli_version": "2.0.0",
   "detector_packs": [
     {
@@ -48,12 +50,143 @@
       "version": "1.2.0"
     }
   ],
-  "services": [],
+  "services": [
+    {
+      "organization": "Example Rider Model Provider Ltd",
+      "found_as": [
+        {
+          "name": "openai",
+          "found": true
+        }
+      ],
+      "processed_in": {
+        "state": "value",
+        "value": "European Union"
+      },
+      "kept_days": {
+        "state": "value",
+        "value": 30
+      },
+      "used_for_training": {
+        "state": "value",
+        "value": "no"
+      },
+      "how_to_delete": {
+        "state": "value",
+        "document": "trust/providers/openai.md"
+      },
+      "passes_data_to": {
+        "state": "not_stated"
+      },
+      "reason": "Synthetic example. Trust reviewed the provider terms and deletion procedure.",
+      "purpose": "model inference for rider booking support",
+      "region_code": "eu",
+      "models": [
+        {
+          "id": "gpt-4o-mini",
+          "maker": "OpenAI",
+          "reason": "Synthetic example. Trust reviewed the rider support deployment configuration.",
+          "found": true,
+          "evidence": [
+            {
+              "path": "trust/declarations.yml",
+              "start_line": 25
+            },
+            {
+              "path": "trust/providers/openai.md"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "trust/declarations.yml",
+          "start_line": 15
+        }
+      ]
+    },
+    {
+      "organization": "Example Driver Model Provider Ltd",
+      "found_as": [
+        {
+          "name": "gemini",
+          "found": true
+        }
+      ],
+      "processed_in": {
+        "state": "value",
+        "value": "United Kingdom"
+      },
+      "kept_days": {
+        "state": "value",
+        "value": 30
+      },
+      "used_for_training": {
+        "state": "value",
+        "value": "no"
+      },
+      "how_to_delete": {
+        "state": "value",
+        "document": "trust/providers/gemini.md"
+      },
+      "passes_data_to": {
+        "state": "not_stated"
+      },
+      "reason": "Synthetic example. Trust reviewed the provider terms and deletion procedure.",
+      "purpose": "model inference for driver contract and earnings questions",
+      "region_code": "europe-west2",
+      "models": [
+        {
+          "id": "gemini-2.5-flash",
+          "maker": "Google",
+          "reason": "Synthetic example. Trust reviewed the driver contracts deployment configuration.",
+          "found": true,
+          "evidence": [
+            {
+              "path": "trust/declarations.yml",
+              "start_line": 39
+            },
+            {
+              "path": "trust/providers/gemini.md"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "trust/declarations.yml",
+          "start_line": 29
+        }
+      ]
+    }
+  ],
   "detections": [
     {
       "kind": "provider",
+      "name": "gemini",
+      "accounted": "service",
+      "evidence": [
+        {
+          "path": "config/models.yaml",
+          "start_line": 2,
+          "detector_pack": "assist-js",
+          "rule": "model:gemini"
+        },
+        {
+          "path": "requirements.txt",
+          "start_line": 2,
+          "detector_pack": "assist-python",
+          "rule": "package:requirements:google-genai",
+          "package": "google-genai",
+          "version": "1.41.0"
+        }
+      ],
+      "service": "Example Driver Model Provider Ltd"
+    },
+    {
+      "kind": "provider",
       "name": "openai",
-      "accounted": "not_accounted_for",
+      "accounted": "service",
       "evidence": [
         {
           "path": "config/models.yaml",
@@ -69,14 +202,31 @@
           "package": "openai",
           "version": "1.109.1"
         }
-      ]
+      ],
+      "service": "Example Rider Model Provider Ltd"
     }
   ],
   "found_models": [
     {
+      "provider": "gemini",
+      "id": "gemini-2.5-flash",
+      "confirmed": true,
+      "evidence": [
+        {
+          "path": "config/models.yaml",
+          "start_line": 2,
+          "detector_pack": "assist-js",
+          "rule": "model:gemini"
+        }
+      ],
+      "confirmed_by": [
+        "Example Driver Model Provider Ltd"
+      ]
+    },
+    {
       "provider": "openai",
       "id": "gpt-4o-mini",
-      "confirmed": false,
+      "confirmed": true,
       "evidence": [
         {
           "path": "config/models.yaml",
@@ -84,6 +234,9 @@
           "detector_pack": "assist-js",
           "rule": "model:openai"
         }
+      ],
+      "confirmed_by": [
+        "Example Rider Model Provider Ltd"
       ]
     }
   ],
@@ -92,16 +245,37 @@
     "not_used": [],
     "uses_ai": null,
     "own_training": {
-      "state": "not_stated",
-      "evidence": []
+      "state": "value",
+      "value": "no",
+      "reason": "Synthetic example. Abingdon trains no models of its own.",
+      "evidence": [
+        {
+          "path": "trust/declarations.yml",
+          "start_line": 44
+        }
+      ]
     },
     "high_risk": {
-      "state": "not_stated",
-      "evidence": []
+      "state": "value",
+      "value": "no",
+      "reason": "Synthetic example. The assistant answers riders\u0027 and drivers\u0027 questions and takes no decision about them.",
+      "evidence": [
+        {
+          "path": "trust/declarations.yml",
+          "start_line": 48
+        }
+      ]
     },
     "article_50": {
-      "state": "not_stated",
-      "evidence": []
+      "state": "value",
+      "value": "yes",
+      "reason": "Synthetic example. Riders and drivers talk to the assistant directly.",
+      "evidence": [
+        {
+          "path": "trust/declarations.yml",
+          "start_line": 51
+        }
+      ]
     },
     "model_choice": null,
     "tools": [],
@@ -176,5 +350,14 @@
       "tracked_files_only"
     ]
   },
-  "cited_files": []
+  "cited_files": [
+    {
+      "path": "trust/providers/gemini.md",
+      "exists": true
+    },
+    {
+      "path": "trust/providers/openai.md",
+      "exists": true
+    }
+  ]
 }
