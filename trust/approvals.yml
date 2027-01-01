@@ -1,7 +1,3 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/resolveinterim/aitrustbom-releases/main/schema/approvals/v1.json
-# AI TrustBOM unsigned approval template
-# Run `trustbom scan`, review trust/card.md and its cited evidence, then
-# run `trustbom propose` to write the proposal. Do not edit
-# hashes by hand; a CODEOWNER other than the author approves the pull request.
-# approved_record_sha: <full reviewed record fingerprint (64 lowercase hex characters)>
-# approved_at: <ISO-8601 timestamp with offset>
+approved_record_sha: 7ad21cd52df373f4e97420a249820c6ca6e27110acdf7976b103fd82a38b654d
+approved_at: 2027-01-01T15:44:52Z
